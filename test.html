@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plans</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:#f9f9f9;
+      margin:0;
+      padding:20px;
+    }
+
+    h1 { text-align:center; }
+
+    .tabs {
+      display:flex;
+      justify-content:center;
+      margin-bottom:20px;
+    }
+    .tab {
+      padding:10px 20px;
+      cursor:pointer;
+      background:#eee;
+      margin:0 5px;
+      border-radius:6px;
+      transition:0.3s;
+    }
+    .tab.active { background:#0073e6; color:#fff; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+
+    .slider {
+      display:flex;
+      gap:20px;
+      overflow-x:auto;
+      scroll-snap-type:x mandatory;
+      scroll-behavior:smooth;
+      padding-bottom:10px;
+      scrollbar-width:none;
+      -ms-overflow-style:none;
+    }
+    .slider::-webkit-scrollbar { display:none; }
+
+    .card-container {
+      flex: 0 0 calc(33.333% - 13.333px);
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #333;
+      scroll-snap-align: start;
+    }
+    
+    .card-header {
+      background: linear-gradient(to right, #ff7e5f, #feb47b); 
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    
+    .card-header h2 {
+      font-size: 2rem;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+    
+    .card-body {
+      padding:15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .plan-image {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .plan-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .select-btn {
+      flex: 0 0 45%;
+      height: 45px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .select-btn {
+      background: #005bb5;
+      color: #fff;
+    }
+    .select-btn.premium-btn {
+      background: #5d677a;
+      color: #fff;
+    }
+
+    /* ✅ New slider-controls BELOW the slider */
+    .slider-controls {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      position: static;
+    }
+    .slider-controls button {
+      background:#0073e6;
+      border:none;
+      color:#fff;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .slider-controls button:hover { background:#005bb5; }
+
+    @media (max-width:768px){
+      .card-container{ flex:0 0 100%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Our Pricing Plans</h1>
+
+  <div class="tabs">
+    <div class="tab active" onclick="openTab('internet')">Internet</div>
+    <div class="tab" onclick="openTab('ott')">OTT</div>
+    <div class="tab" onclick="openTab('iptv')">IPTV</div>
+  </div>
+
+  <!-- Internet -->
+  <div id="internet" class="tab-content active">
+    <div class="slider" id="internet-slider">
+      <div class="card-container">
+        <div class="card-header"><h2>500 Mbps • 5 TB</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Choose Plan</button>
+            <button class="select-btn premium-btn">More Info</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-container">
+        <div class="card-header"><h2>400 Mbps • 4 TB</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Choose Plan</button>
+            <button class="select-btn premium-btn">More Info</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-container">
+        <div class="card-header"><h2>300 Mbps • 3 TB</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Choose Plan</button>
+            <button class="select-btn premium-btn">More Info</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button onclick="slide('internet-slider',-1)">❮</button>
+      <button onclick="slide('internet-slider',1)">❯</button>
+    </div>
+  </div>
+
+  <!-- OTT -->
+  <div id="ott" class="tab-content">
+    <div class="slider" id="ott-slider">
+      <div class="card-container">
+        <div class="card-header"><h2>OTT Plan A</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Subscribe</button>
+            <button class="select-btn premium-btn">Details</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-container">
+        <div class="card-header"><h2>OTT Plan B</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Subscribe</button>
+            <button class="select-btn premium-btn">Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button onclick="slide('ott-slider',-1)">❮</button>
+      <button onclick="slide('ott-slider',1)">❯</button>
+    </div>
+  </div>
+
+  <!-- IPTV -->
+  <div id="iptv" class="tab-content">
+    <div class="slider" id="iptv-slider">
+      <div class="card-container">
+        <div class="card-header"><h2>IPTV Premium</h2></div>
+        <div class="card-body">
+          <img src="https://speedcom.digisett.biz/wp-content/uploads/2025/09/content_image.png" class="plan-image">
+          <div class="plan-buttons">
+            <button class="select-btn">Start IPTV</button>
+            <button class="select-btn premium-btn">Know More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button onclick="slide('iptv-slider',-1)">❮</button>
+      <button onclick="slide('iptv-slider',1)">❯</button>
+    </div>
+  </div>
+
+<script>
+function openTab(tabId){
+  document.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content=>content.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function slide(sliderId,direction){
+  const slider=document.getElementById(sliderId);
+  const card=slider.querySelector('.card-container');
+  if(card){
+    const cardWidth=card.offsetWidth;
+    const gap=20;
+    slider.scrollBy({left:direction*(cardWidth+gap),behavior:'smooth'});
+  }
+}
+
+// Autoplay infinite scroll
+const sliders = document.querySelectorAll('.slider');
+
+sliders.forEach(slider => {
+  const cards = Array.from(slider.children);
+  const cardWidth = cards[0].offsetWidth;
+  const gap = 20;
+  const originalWidth = cards.length * (cardWidth + gap);
+
+  // Clone for seamless scroll
+  cards.forEach(card => {
+    const clone = card.cloneNode(true);
+    slider.appendChild(clone);
+  });
+
+  let scrollSpeed = 1.5;
+  let scrollLeft = 0;
+  let animationId = null;
+
+  function animate(){
+    scrollLeft += scrollSpeed;
+    slider.scrollLeft = scrollLeft;
+
+    if(scrollLeft >= originalWidth){
+      scrollLeft = 0;
+      slider.scrollLeft = 0;
+    }
+
+    animationId = requestAnimationFrame(animate);
+  }
+
+  animate();
+
+  function pauseAndResumeAutoplay(){
+    cancelAnimationFrame(animationId);
+    scrollLeft = slider.scrollLeft;
+    setTimeout(() => { animate(); }, 500);
+  }
+
+  // Arrow buttons
+  const buttons = slider.parentElement.querySelectorAll('.slider-controls button');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', e => {
+      const direction = btn.textContent.includes('❯') ? 1 : -1;
+      slider.scrollBy({left: direction * (cardWidth + gap), behavior:'smooth'});
+      pauseAndResumeAutoplay();
+    });
+  });
+
+  slider.addEventListener('mouseenter', () => cancelAnimationFrame(animationId));
+  slider.addEventListener('mouseleave', () => animate());
+});
+</script>
+</body>
+</html>
